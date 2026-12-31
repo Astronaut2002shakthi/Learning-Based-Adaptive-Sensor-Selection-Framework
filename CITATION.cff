@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the paper below."
+title: "Adaptive Sensor Selection Framework for Air Pollution Monitoring"
+type: software
+authors:
+  - family-names: Murugesh
+    given-names: Shakthipriya
+preferred-citation:
+  type: conference-paper
+  title: "Energy Aware Smart Sensing and Implementation in Green Air Pollution Monitoring System"
+  authors:
+    - {family-names: Ghosh, given-names: Sushmita}
+    - {family-names: Das, given-names: Payali}
+    - {family-names: Murugesh, given-names: Shakthipriya}
+    - {family-names: De, given-names: Swades}
+    - {family-names: Chatterjee, given-names: Shouri}
+    - {family-names: Portmann, given-names: Marius}
+  collection-title: "ICC 2023 - IEEE International Conference on Communications"
+  year: 2023
+  start: 2153
+  end: 2158
+  doi: "10.1109/ICC45041.2023.10279138"

@@ -1,95 +1,122 @@
-# **Adaptive Sensor Selection Framework for Air Quality Monitoring Device (APMD)**
+# Adaptive Sensor Selection Framework for Air Pollution Monitoring
 
-This repository contains the implementation and documentation of an Adaptive Sensor Selection Framework developed during the IAS–INSA–NASI Summer Research Fellowship Programme 2022. The framework focuses on improving energy efficiency in IoT-based multi-parameter wireless sensor networks (WSNs) by intelligently selecting active sensors while predicting inactive sensor data using machine learning.
+![Python 3.9](https://img.shields.io/badge/python-3.9-blue)
+[![Paper: IEEE ICC 2023](https://img.shields.io/badge/paper-IEEE%20ICC%202023-00629B)](https://doi.org/10.1109/ICC45041.2023.10279138)
 
-### **📌 Project Overview**
+Learning-based sensor selection for energy-efficient, multi-parameter IoT nodes. Only a subset of sensors is activated in each measurement cycle, and Gaussian Process Regression (GPR) predicts the readings of the rest.
 
-IoT sensor nodes are typically battery-powered and face strict energy constraints. In multi-parameter sensing environments, many sensors exhibit strong cross-correlation, enabling intelligent prediction of certain parameters without activating all sensors. This project presents a learning-based adaptive sensor selection framework that:
+Developed during the IAS–INSA–NASI Summer Research Fellowship Programme 2022 under the guidance of Prof. Swades De, IIT Delhi.
 
-* Dynamically selects an optimal subset of sensors
-* Predicts inactive sensor readings using Gaussian Process Regression (GPR)
-* Minimizes sensing and transmission energy
-* Maintains prediction error below 1%
-* Achieves up to 54% energy savings
+## Contents
 
-The framework is modeled as a Multi-Armed Bandit (MAB) problem and solved using a Discounted Upper Confidence Bound (UCB) algorithm.
+- [Highlights](#highlights)
+- [How it works](#how-it-works)
+- [Hardware and data](#hardware-and-data)
+- [Getting started](#getting-started)
+- [Related publications](#related-publications)
+- [Citation](#citation)
+- [Author and acknowledgements](#author-and-acknowledgements)
+- [License](#license)
 
-### **🧠 Key Concepts & Techniques**
+## Highlights
 
-* Adaptive Sensor Selection
-* Gaussian Process Regression (GPR) with composite kernels
-* Discounted UCB Algorithm
-* Cross-correlation and temporal correlation exploitation
-* Nyquist-based adaptive sampling
-* Edge intelligence for IoT systems
+| Metric | Result |
+|---|---|
+| Mean Relative Error (MRE) | < 1% |
+| Energy savings | Up to 54% |
+| GPR confidence interval | 95% |
 
-### **🏗 System Architecture**
+## How it works
 
-**Sensor Hub:** Multi-parameter node with 7 sensors monitoring 9 environmental parameters <br/>
-**Active Sensors:** Selected optimally each measurement cycle <br/>
-**Sleep Sensors:** Predicted using trained GPR models <br/>
-**Edge Node:** Performs learning, prediction, and feedback control <br/>
+Battery-powered sensor nodes have tight energy budgets, yet many environmental parameters are strongly correlated. The framework uses this redundancy. Sensor selection is modeled as a Multi-Armed Bandit (MAB) problem and solved with a Discounted Upper Confidence Bound (UCB) algorithm, which balances cross-correlation against sensing energy.
 
-### **⚙️ Software Requirements**
+```mermaid
+flowchart LR
+    A[Collect multi-parameter data] --> B[Train GPR models]
+    B --> C[Compute cross-correlation and energy cost]
+    C --> D[Select sensors with Discounted UCB]
+    D --> E[Adapt measurement cycle]
+    E --> F[Sense with active sensors only]
+    F --> G[Predict inactive sensor readings]
+    G --> C
+```
 
-To run or extend this project, the following tools are required:
+| Component | Role |
+|---|---|
+| Sensor hub | Multi-parameter node with 7 sensors monitoring 9 parameters |
+| Active sensors | Selected in each measurement cycle |
+| Sleep sensors | Readings predicted by trained GPR models |
+| Edge node | Performs learning, prediction and feedback control |
 
-* Python 3.9
-* Anaconda
-* VS Code (recommended)
+Key techniques: GPR with composite kernels, Discounted UCB, cross-correlation and temporal correlation, and Nyquist-based adaptive sampling.
 
-### **Required Python libraries:**
+## Hardware and data
 
-* numpy
-* scikit-learn
-* scipy
-* matplotlib
-* pandas
+The Air Pollution Monitoring Device (APMD) was deployed at IIT Delhi.
 
-### **🧪 Experimental Setup**
+| Sensor | Parameters |
+|---|---|
+| DHT11 | Temperature, humidity |
+| MQ-137 | NH₃ |
+| Alphasense AFE-A4 | NO₂, O₃, CO, SO₂ |
+| Alphasense OPC-N3 | PM₂.₅, PM₁₀ |
 
-Deployment: Air Pollution Monitoring Device (APMD) at IIT Delhi
+- **Training set size:** 1500–1600 samples gave the best results.
+- **Correlation threshold:** 0.5 maximized reward and energy savings.
 
-### **Sensors Used:**
+## Getting started
 
-* Temperature & Humidity (DHT11)
-* NH₃ (MQ-137)
-* NO₂, O₃, CO, SO₂ (Alphasense AFE-A4)
-* PM₂.₅, PM₁₀ (Alphasense OPC-N3)
+### Prerequisites
 
-Training Data Size: 1500–1600 samples (optimal) <br/>
-Correlation Threshold: 0.5 (maximizes reward and energy savings)
+- Python 3.9
+- Anaconda (recommended)
 
-### **📊 Performance Highlights**
+### Installation
 
-* Mean Relative Error (MRE): < 1%
-* Energy Savings: Up to 54%
-* Prediction Confidence: 95% (GPR)
+From the root of the cloned repository:
 
-### **🚀 How It Works (High-Level Flow)**
+```bash
+conda create -n apmd python=3.9
+conda activate apmd
+pip install -r requirements.txt
+```
 
-* Collect multi-parameter sensor data
-* Train GPR models using correlated parameters
-* Compute cross-correlation and energy cost
-* Select optimal sensor set using Discounted UCB
-* Adapt measurement cycle dynamically
-* Predict inactive sensor data
-* Transmit reduced data with minimal energy usage
+## Related publications
 
-### **📚 References**
+This work builds on the sensor selection framework in [1]. The extended study [2], which I co-authored, adds temporal correlation and energy-harvesting awareness.
 
-1) S. Ghosh, S. De, S. Chatterjee, and M. Portmann, “Learning-based adaptive sensor selection framework for multi-sensing wsn,” IEEE Sensors Journal, vol. 21, no. 12, pp. 13 551–13 563, 2021. doi:10.1109/JSEN.2021.3069264.
-2) S. Ghosh, P. Das, S. Murugesh, S. De, S. Chatterjee and M. Portmann, "[Energy Aware Smart Sensing and Implementation in Green Air Pollution Monitoring System](https://ieeexplore.ieee.org/abstract/document/10279138)," ICC 2023 - IEEE International Conference on Communications, Rome, Italy, 2023, pp. 2153-2158, doi: 10.1109/ICC45041.2023.10279138.
+1. S. Ghosh, S. De, S. Chatterjee, and M. Portmann, "Learning-based adaptive sensor selection framework for multi-sensing WSN," *IEEE Sensors Journal*, vol. 21, no. 12, pp. 13551–13563, 2021, doi: [10.1109/JSEN.2021.3069264](https://doi.org/10.1109/JSEN.2021.3069264).
+2. S. Ghosh, P. Das, S. Murugesh, S. De, S. Chatterjee, and M. Portmann, "Energy aware smart sensing and implementation in green air pollution monitoring system," in *Proc. IEEE Int. Conf. Commun. (ICC)*, Rome, Italy, 2023, pp. 2153–2158, doi: [10.1109/ICC45041.2023.10279138](https://doi.org/10.1109/ICC45041.2023.10279138).
 
+> **Note:** The figures in [Highlights](#highlights) and [Hardware and data](#hardware-and-data) describe this project. The ICC 2023 paper uses a different setup (8 parameters, without NH₃, and a correlation threshold of 0.7) and reports 68% energy savings over the method in [1].
 
-**👩‍💻 Author**
+## Citation
 
-Shakthi Priya M <br/>
-Summer Research Fellow (IAS–INSA–NASI) <br/>
-Electrical Engineering <br/>
-Guided by Prof. Swades De, IIT Delhi <br/>
+If you use this repository in your research, please cite:
 
-**📜 License**
+```bibtex
+@inproceedings{ghosh2023energyaware,
+  author    = {Ghosh, Sushmita and Das, Payali and Murugesh, Shakthipriya and
+               De, Swades and Chatterjee, Shouri and Portmann, Marius},
+  title     = {Energy Aware Smart Sensing and Implementation in Green Air
+               Pollution Monitoring System},
+  booktitle = {ICC 2023 - IEEE International Conference on Communications},
+  address   = {Rome, Italy},
+  year      = {2023},
+  pages     = {2153--2158},
+  doi       = {10.1109/ICC45041.2023.10279138}
+}
+```
+
+If you build on the underlying sensor selection framework, please cite [1] as well.
+
+## Author and acknowledgements
+
+**Shakthi Priya M** (published as Shakthipriya Murugesh)<br>
+Summer Research Fellow (IAS–INSA–NASI), Electrical Engineering
+
+I thank Prof. Swades De, IIT Delhi, for his guidance, and the IAS–INSA–NASI fellowship programme for its support.
+
+## License
 
 This project is intended for academic and research use only.
-Please cite the original references if you use or extend this work.
